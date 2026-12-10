@@ -1,0 +1,15 @@
+/* 思源宋体 Noto Serif SC（OFL 免费商用）· 简体中文字集 · v3.5.0 正文用字 */
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./files/noto-serif-sc-chinese-simplified-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./files/noto-serif-sc-chinese-simplified-700-normal.woff2') format('woff2');
+}

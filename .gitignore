@@ -1,0 +1,21 @@
+# 构建产物
+build/
+node_modules/
+*.apk
+*.aab
+*.log
+android/app/build/
+android/.gradle/
+android/build/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/
+
+# 签名与本地配置
+android/keystore.properties
+.env
+.token
+*.token
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
