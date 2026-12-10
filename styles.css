@@ -3146,69 +3146,6 @@ body.tour-open .mobile-nav .nav-item.active .nav-icon { color: var(--accent); }
   .sidebar .user-entry-sub { display: none; }
 }
 
-/* =========================================================================
- * v3.2.2 · 应用内更新弹层
- * ========================================================================= */
-.upd-mask {
-  position: fixed; inset: 0; z-index: 160; display: none;
-  align-items: center; justify-content: center; padding: 20px;
-  background: rgba(17, 16, 20, .55);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-}
-.upd-mask.open { display: flex; }
-.upd-card {
-  width: min(440px, 100%); max-height: calc(100vh - 40px); overflow: auto;
-  background: var(--paper-raised); border-radius: 20px;
-  padding: 22px 20px 16px; box-shadow: var(--shadow-md);
-  animation: choiceIn .26s var(--ease-out-quart);
-}
-.upd-badge {
-  display: inline-block; padding: 3px 9px; border-radius: 999px;
-  background: var(--navy-soft); color: var(--navy);
-  font-size: 11.5px; font-weight: 700; letter-spacing: .4px;
-}
-.upd-title {
-  font-family: var(--serif); font-size: 24px; font-weight: 700;
-  margin-top: 9px; line-height: 1.25;
-}
-.upd-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; }
-.upd-notes {
-  margin-top: 14px; padding: 12px 13px; border-radius: 12px;
-  background: var(--paper-deep); border: 1px solid var(--line);
-  font-size: 13px; line-height: 1.72; color: var(--ink-sub);
-  max-height: 34vh; overflow: auto; white-space: pre-wrap;
-}
-.upd-notes:empty { display: none; }
-.upd-progress { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
-.upd-bar {
-  flex: 1; height: 7px; border-radius: 999px; overflow: hidden;
-  background: var(--line);
-}
-.upd-bar-in {
-  height: 100%; width: 0%; border-radius: 999px;
-  background: var(--navy); transition: width .2s linear;
-}
-.upd-pct {
-  font-size: 12px; font-variant-numeric: tabular-nums;
-  color: var(--ink-muted); min-width: 38px; text-align: right;
-}
-.upd-tip { font-size: 11.5px; color: var(--ink-muted); line-height: 1.6; margin-top: 12px; }
-.upd-actions { display: flex; gap: 10px; margin-top: 16px; }
-.upd-actions .btn { flex: 1; }
-@media (max-width: 420px) {
-  .upd-card { padding: 18px 16px 14px; }
-  .upd-title { font-size: 21px; }
-}
-
-/* v3.2.4 · 更新弹层的下载源切换（国内加速 ⇄ GitHub 直连） */
-.upd-src {
-  margin-top: 10px; padding: 3px 0; align-self: flex-start;
-  background: none; border: 0; font: inherit; font-size: 12px;
-  color: var(--ink-muted); cursor: pointer; text-align: left;
-  border-bottom: 1px dashed var(--line-strong);
-}
-.upd-src:hover { color: var(--ink-sub); }
-.upd-src b { font-weight: 600; color: var(--ink-sub); }
 
 /* =========================================================================
  * v3.3.2 · 真题语料（考频 / CEFR / 真题例句）与词库合并
@@ -3481,31 +3418,6 @@ body.tour-open .mobile-nav .nav-item.active .nav-icon { color: var(--accent); }
 .guide-item__name { font-size: 14.5px; font-weight: 650; }
 .guide-item__desc { font-size: 12px; color: var(--ink-muted); }
 .guide-item__go { flex-shrink: 0; font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
-
-/* ---- 更新说明的 Markdown 排版（v3.4.0） ------------------------------- */
-.upd-notes p { margin: 0 0 8px; }
-.upd-notes p:last-child { margin-bottom: 0; }
-.upd-notes .md-h { margin: 12px 0 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
-.upd-notes .md-ul, .upd-notes .md-ol { margin: 0 0 8px; padding-left: 18px; }
-.upd-notes li { margin-bottom: 4px; }
-.upd-notes li::marker { color: var(--ink-muted); }
-.upd-notes .md-quote {
-  margin: 0 0 8px; padding-left: 10px; border-left: 2px solid var(--line-strong);
-  color: var(--ink-muted);
-}
-.upd-notes b { color: var(--ink); font-weight: 650; }
-.upd-notes code {
-  background: var(--paper-raised); border: 1px solid var(--line);
-  border-radius: 5px; padding: 0 4px; font-size: 12px;
-}
-.upd-notes a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-/* 更新面板禁止横向拖动（v3.4.0 #12） */
-.upd-card { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
-.upd-notes {
-  overflow-y: auto; overflow-x: hidden;
-  touch-action: pan-y; overscroll-behavior: contain;
-  word-break: break-word; overflow-wrap: anywhere;
-}
 
 /* ---- 圈形「!」提示气泡（v3.4.0） --------------------------------------- */
 .tip {
@@ -4458,3 +4370,141 @@ tr.lib-detail-row > td {
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .25s ease-out, visibility 0s .25s;
 }
+
+/* =========================================================================
+ * v3.6.0 · 用户协议与隐私政策 · 倒计时自适应
+ * ========================================================================= */
+
+/* ---- ① 倒计时：位数自适应字号；「应用建议」不在场时数字块不做视觉偏移 ----
+        旧的固定 translateY 在建议按钮消失后会把数字推出卡片边界（穿模），
+        现改为只在按钮在场时偏移，数字随位数收放字号 */
+.exam-days { transform: none; }
+.exam-card.has-apply .exam-days { transform: translateY(8px); }
+@media (max-width: 600px) {
+  .exam-card.has-apply .exam-days { transform: translateY(26px); }
+}
+.exam-days.d3 { font-size: 40px; min-width: 80px; }
+.exam-days.d4 { font-size: 32px; min-width: 70px; }
+.exam-days.d3 small, .exam-days.d4 small { font-size: 12px; margin-top: 4px; }
+
+/* ---- ② 协议 / 隐私政策全文弹层 ------------------------------------------ */
+.legal-mask {
+  position: fixed; inset: 0; z-index: 210; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(17, 16, 20, .55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.legal-mask.open { display: flex; }
+.legal-card {
+  width: min(560px, 100%); max-height: calc(100vh - 40px);
+  display: flex; flex-direction: column;
+  background: var(--paper-raised); border-radius: 20px;
+  padding: 16px 0 6px; box-shadow: var(--shadow-md);
+  animation: choiceIn .26s var(--ease-out-quart);
+  overflow: hidden;
+}
+.legal-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 2px 16px 10px; border-bottom: 1px solid var(--line);
+}
+.legal-tabs { display: flex; gap: 4px; flex: 1; }
+.legal-tab {
+  border: 0; background: none; font: inherit; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--ink-muted);
+  padding: 6px 12px; border-radius: 999px;
+}
+.legal-tab.active { color: var(--accent); background: var(--accent-soft); }
+.legal-close {
+  border: 0; background: none; font: inherit; cursor: pointer;
+  color: var(--ink-muted); font-size: 15px; padding: 6px 8px;
+}
+.legal-close:hover { color: var(--ink); }
+.legal-body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 20px 16px;
+  font-size: 13px; line-height: 1.75; color: var(--ink-sub);
+}
+.legal-body p { margin: 0 0 9px; }
+.legal-body .md-h { font-size: 13.5px; font-weight: 700; color: var(--ink); margin: 4px 0 8px; }
+.legal-body b { color: var(--ink); font-weight: 650; }
+.legal-body ol, .legal-body ul { margin: 0 0 9px; padding-left: 18px; }
+.legal-body li { margin-bottom: 4px; }
+.legal-body li::marker { color: var(--ink-muted); }
+
+/* ---- ③ 首次启动的协议同意面板 -------------------------------------------- */
+.legal-consent-mask {
+  position: fixed; inset: 0; z-index: 220; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(17, 16, 20, .62);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.legal-consent-mask.open { display: flex; }
+.legal-consent-card {
+  width: min(420px, 100%);
+  background: var(--paper-raised); border-radius: 22px;
+  padding: 26px 22px 20px; box-shadow: var(--shadow-md);
+  animation: choiceIn .3s var(--ease-out-quart);
+}
+.legal-consent-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+}
+.legal-consent-title {
+  font-family: var(--serif); font-size: 22px; font-weight: 700;
+  margin-top: 10px; color: var(--ink);
+}
+.legal-consent-desc { font-size: 13px; color: var(--ink-sub); margin-top: 8px; }
+.legal-consent-doc {
+  width: 100%; margin-top: 12px; cursor: pointer;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  text-align: left; font: inherit;
+  background: var(--paper-deep); border: 1px solid var(--line);
+  border-radius: 14px; padding: 13px 14px;
+  transition: border-color .15s var(--ease-out);
+}
+.legal-consent-doc:hover { border-color: var(--accent); }
+.legal-consent-doc span { color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.legal-consent-doc .legal-consent-doc-arrow {
+  margin-left: auto; font-size: 12px; font-weight: 400;
+  color: var(--accent);
+}
+.legal-consent-actions { display: flex; gap: 10px; margin-top: 16px; }
+.legal-consent-actions .btn { flex: 1; }
+
+/* ---- ④ 云端公告弹层（登录用户一次性通知） -------------------------------- */
+.notice-mask {
+  position: fixed; inset: 0; z-index: 205; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(17, 16, 20, .55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.notice-mask.open { display: flex; }
+.notice-card {
+  width: min(440px, 100%); max-height: calc(100vh - 40px);
+  display: flex; flex-direction: column;
+  background: var(--paper-raised); border-radius: 20px;
+  padding: 22px 20px 16px; box-shadow: var(--shadow-md);
+  animation: choiceIn .26s var(--ease-out-quart);
+}
+.notice-badge {
+  display: inline-block; align-self: flex-start;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .4px;
+}
+.notice-title {
+  font-family: var(--serif); font-size: 20px; font-weight: 700;
+  margin-top: 9px; line-height: 1.3; color: var(--ink);
+}
+.notice-body {
+  margin-top: 12px; padding: 12px 13px; border-radius: 12px;
+  background: var(--paper-deep); border: 1px solid var(--line);
+  font-size: 13px; line-height: 1.72; color: var(--ink-sub);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.notice-body b { color: var(--ink); font-weight: 650; }
+.notice-body p { margin: 0 0 8px; }
+.notice-body p:last-child { margin-bottom: 0; }
+.notice-actions { display: flex; margin-top: 16px; }
+.notice-actions .btn { flex: 1; }

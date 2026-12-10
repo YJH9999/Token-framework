@@ -9,8 +9,8 @@
 (function () {
   'use strict';
 
-  const SUPABASE_URL = 'https://vgdtbnypvamsgpwmmnye.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_Y448FC-dVLIHajn8iIfWlw_XuazubUI';
+  const SUPABASE_URL = '';                     // 自行配置：你的云端服务地址（留空 = 登录同步保持未启用）
+  const SUPABASE_KEY = '';                     // 自行配置：你的 publishable key
   const TABLE = 'token_sync';
   const META_KEY = 'wr_sync_meta';
   const DEVICE_KEY = 'wr_device_id';
@@ -98,6 +98,7 @@
   // ---------- 客户端与登录态 ----------
   function ensureClient() {
     if (client) return client;
+    if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('云端服务未配置');
     const SB = window.supabase;
     if (!SB || typeof SB.createClient !== 'function') {
       throw new Error('未找到 supabase 客户端库（lib/supabase.js）');
@@ -452,6 +453,11 @@
     opts = options;
     loadMeta();
     initPromise = (async () => {
+      if (!SUPABASE_URL || !SUPABASE_KEY) {
+        state.ready = true;
+        emit();
+        return state;
+      }
       try {
         ensureClient();
         await restoreSession();
@@ -483,6 +489,25 @@
     emit();
   }
 
+  // ---------- v3.6.0：云端公告（登录用户一次性通知） ----------
+  const NOTICE_TABLE = 'app_notices';
+  async function fetchNotice() {
+    if (!state.user) return null;
+    try {
+      ensureClient();
+      const { data, error } = await client
+        .from(NOTICE_TABLE)
+        .select('id, title, body, created_at')
+        .eq('active', true)
+        .order('created_at', { ascending: false })
+        .limit(1);
+      if (error) return null;
+      return (data && data[0]) || null;
+    } catch (e) {
+      return null;    // 公告拉取失败不影响正常使用
+    }
+  }
+
   window.TokenSync = {
     init,
     signIn,
@@ -498,6 +523,7 @@
     handleResume,
     setAuto,
     resolveConflict,
+    fetchNotice,
     getState: () => Object.assign({}, state),
     isConfigured: () => !!(SUPABASE_URL && SUPABASE_KEY),
     config: { url: SUPABASE_URL, table: TABLE },

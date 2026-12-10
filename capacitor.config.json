@@ -1,6 +1,6 @@
 {
-  "appId": "com.cheri.token",
-  "appName": "Token",
+  "appId": "com.example.wordbook",
+  "appName": "单词本",
   "webDir": "build/web",
   "server": {
     "androidScheme": "https"

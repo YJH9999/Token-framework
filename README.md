@@ -1,6 +1,6 @@
 <div align="center">
-<img src="data/logo.png" alt="Token Framework" height="120" width="120"><br>
-<h1>Token Framework · 背单词应用框架</h1>
+<img src="data/logo.png" alt="Wordbook Framework" height="120" width="120"><br>
+<h1>Wordbook Framework · 背单词应用框架</h1>
 <p>🔥 <b>本地优先的背单词应用纯代码框架，不带任何词库数据，功能完整可运行！</b></p>
 <img alt="GitHub release" src="https://img.shields.io/github/v/release/yjh9999/Token-framework?style=flat-square&color=f8a5c2">
 <img alt="Platform" src="https://img.shields.io/badge/Platform-Android%20%7C%20Web-b8e994?style=flat-square&color=badc58">
@@ -60,7 +60,7 @@ python -m http.server 8080
 
 <h1>🛠 从源码构建</h1>
 
-仓库根目录即网页源码，`android/` 为标准 Capacitor 壳工程（Capacitor 7，`com.cheri.token`）。
+仓库根目录即网页源码，`android/` 为标准 Capacitor 壳工程（Capacitor 7，示例包名 `com.example.wordbook`，可自行修改）。
 
 ```bash
 node tools/prepare-web.mjs                    # 复制网页文件到 android 壳资产目录
@@ -70,11 +70,9 @@ cd android && gradle assembleRelease          # 打包 APK
 - 版本号唯一来源：`app.js` 的 `APP_VERSION`，需同步修改 `android/app/build.gradle` 的 `versionCode / versionName`
 - 发布签名与 `android/keystore.properties` 不进仓库，构建前自行准备
 
-<h1>☁️ 云端同步（可选）</h1>
+<h1>☁️ 云端同步（可选，内置壳能力）</h1>
 
-1. 在 [Supabase](https://supabase.com) 新建项目，SQL Editor 执行 `supabase-setup.sql`；
-2. Authentication → 关闭 Confirm email；
-3. 项目 URL 与 publishable key 填入 `sync.js` 顶部。
+登录与云端同步的能力已内置在框架中（账号体系、自动同步、冲突处理、公告推送），默认保持未启用、完全离线可用。云端服务的准备与凭据配置请自行完成，本仓库不提供具体操作步骤。
 
 <h1>⚠️ 声明</h1>
 

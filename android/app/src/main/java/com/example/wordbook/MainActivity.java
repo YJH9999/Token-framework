@@ -1,4 +1,4 @@
-package com.cheri.token;
+package com.example.wordbook;
 
 import android.graphics.Color;
 import android.os.Bundle;

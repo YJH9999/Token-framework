@@ -1,4 +1,4 @@
-package com.cheri.token;
+package com.example.wordbook;
 
 import android.Manifest;
 import android.content.ContentResolver;

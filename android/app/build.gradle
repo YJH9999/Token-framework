@@ -1,14 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.cheri.token"
+    namespace "com.example.wordbook"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.cheri.token"
+        applicationId "com.example.wordbook"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 30510
-        versionName "3.5.10"
+        versionCode 30600
+        versionName "3.6.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -44,7 +44,7 @@ android {
     applicationVariants.all { variant ->
         variant.outputs.all { output ->
             if (variant.buildType.name == 'release') {
-                outputFileName = "Token-v${variant.versionName}.apk"
+                outputFileName = "Wordbook-v${variant.versionName}.apk"
             }
         }
     }
